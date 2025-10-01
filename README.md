@@ -22,5 +22,5 @@ web interface for wewurzpfad
 
 4. Run dev:
    ``` bash
-   npn run dev
+   npm run dev
    ```

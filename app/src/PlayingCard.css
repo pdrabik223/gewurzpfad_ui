@@ -1,0 +1,35 @@
+
+.card {
+  /* position: absolute;  */
+  width: 70%;
+  padding-bottom: 100%;
+  /* background: rgb(235, 235, 235); */
+
+  border-radius: 20px;
+
+  margin: 6px;
+  outline: 6px solid rgb(90, 90, 220);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #a4a4a4;
+
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-40%) scale(1.15)
+}
+
+.card:select .card_reverse {
+  width: 70%;
+  padding-bottom: 100%;
+  background: rgb(235, 235, 235);
+  border-radius: 25px;
+  border: 6px solid rgb(102, 64, 48);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-image: url("assets/crumbled_paper.jpg");
+
+}
+
+.card_reverse:hover {
+  transform: scale(1.05);
+}
