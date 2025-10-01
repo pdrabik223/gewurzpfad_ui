@@ -19,3 +19,8 @@ web interface for wewurzpfad
    ``` bash
    npm install
    ```
+
+4. Run dev:
+   ``` bash
+   npn run dev
+   ```
