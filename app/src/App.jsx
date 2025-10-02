@@ -45,57 +45,46 @@ function PlayerHand({ width = 500 }) {
 }
 
 
-function PlayerSpices({ width = 500, spices = [Spices.BROWN, Spices.BROWN, Spices.BROWN, Spices.BROWN, Spices.BROWN, Spices.BROWN, Spices.BROWN, Spices.YELLOW, Spices.RED, Spices.GREEN] }) {
+function PlayerSpices({ width = 500, spices = [Spices.BROWN, Spices.GREEN, Spices.BROWN, Spices.YELLOW, Spices.RED, Spices.GREEN] }) {
 
   var row1 = []
   var row2 = []
   var background1 = []
 
-  let spice_size = 40;
-
-
+  let spice_size = 30;
   var spice_index = 0;
 
   for (var i = 0; i < 10; i++) {
-    if (spice_index < spices.length - 1)
-      row1.push(
-        <div className='spice_background'
-          style={{ height: spice_size, width: spice_size }}
-        >
-          <SpiceIcon
 
-            key={uuidv4()}
-            type={spices[spice_index++]}
-            spice_size={spice_size}></SpiceIcon>
-        </div>
-      )
-    else
-      row1.push(
-        <div className='spice_background'
-          style={{ height: spice_size, width: spice_size }}
-        >
-        </div>
-      )
+    let type = spices.NONE;
+
+    if (spice_index < spices.length - 1) {
+      type = spices[spice_index++]
+    }
+
+    row1.push(
+      <SpiceIcon
+        key={uuidv4()}
+        type={type}
+        spice_size={spice_size}></SpiceIcon>
+    )
+
   }
+
   for (var i = 0; i < 10; i++) {
-    if (spice_index < spices.length - 1)
-      row2.push(
-        <div className='spice_background'
-          style={{ height: spice_size, width: spice_size }}
-        >
-          <SpiceIcon
-            key={uuidv4()}
-            type={spices[spice_index++]}
-            spice_size={spice_size}></SpiceIcon>
-        </div>
-      )
-    else
-      row2.push(
-        <div className='spice_background'
-          style={{ height: spice_size, width: spice_size }}
-        >
-        </div>
-      )
+    let type = spices.NONE;
+
+    if (spice_index < spices.length - 1) {
+      type = spices[spice_index++]
+    }
+
+    row2.push(
+      <SpiceIcon
+        key={uuidv4()}
+        type={type}
+        spice_size={spice_size}></SpiceIcon>
+    )
+
   }
 
   return (

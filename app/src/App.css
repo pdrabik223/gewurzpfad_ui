@@ -35,4 +35,5 @@
   padding: 6;
   background-color: rgba(115, 115, 115, 1);
   border-radius: 50%;
+  z-index: 1;
 }

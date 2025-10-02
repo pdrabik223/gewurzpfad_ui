@@ -1,4 +1,9 @@
-
+import './Spice.css'
+import { v4 as uuidv4 } from 'uuid';
+import { TbTriangleInvertedFilled } from "react-icons/tb";
+import { FaDiamond } from "react-icons/fa6";
+import { TbPentagonFilled } from "react-icons/tb";
+import { TbHexagonFilled } from "react-icons/tb";
 export const Spices = Object.freeze({
     YELLOW: { name: "yellow", value: 1 },
     RED: { name: "red", value: 2 },
@@ -7,23 +12,30 @@ export const Spices = Object.freeze({
     NONE: { name: "none", value: 0 }
 });
 
-export function SpiceIcon({ type, size }) {
+export function SpiceIcon({ type, spice_size }) {
+    let component = <div />;
+
     switch (type) {
         case Spices.YELLOW:
-            return <div style={{ height: size, width: size, "backgroundColor": "rgba(250, 244, 55, 1)" }}></div>
-
+            component = <TbTriangleInvertedFilled className="yellow_spice spice_base" />
+            break;
         case Spices.RED:
-            return <div style={{ height: size, width: size, "backgroundColor": "rgba(255, 64, 64, 1)" }}></div>
-
+            component = <FaDiamond className="red_spice spice_base" />
+            break;
         case Spices.GREEN:
-            return <div style={{ height: size, width: size, "backgroundColor": "rgba(102, 248, 80, 1)" }}></div>
-
+            component = <TbPentagonFilled className="green_spice spice_base" />
+            break;
         case Spices.BROWN:
-            return <div style={{ height: size, width: size, "backgroundColor": "rgba(234, 139, 80, 1)" }}></div>
-
-        case Spices.NONE:
-            return <div style={{ borderRadius: size / 2, height: size, width: size, "backgroundColor": "rgba(115, 115, 115, 1)" }}></div>
-
+            component = <TbHexagonFilled className="brown_spice spice_base" />
+            break;
 
     }
+
+
+    return <div className='spice_background'
+        key={uuidv4()}
+        style={{ height: spice_size, width: spice_size }}
+    >
+        {component}
+    </div>
 }
